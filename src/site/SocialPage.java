@@ -71,6 +71,9 @@ final class SocialPage {
       <p class="next"><a href="/reflect">Next: Write a reflection</a></p>
     </div>
 """;
+
+        content += "<section class=\"wrap banner\"><img src=\"/banner2.png\" alt=\"People at a table with aesthetic lighting\" width=\"1100\" height=\"367\" loading=\"lazy\"></section>";
+
         return Layout.page("Social Teaching", "/social", content, user);
     }
 }
