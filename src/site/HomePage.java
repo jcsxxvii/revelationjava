@@ -4,7 +4,6 @@ import java.util.regex.Pattern;
 
 // Home page: title, purpose and Benildean identity.
 final class HomePage {
-    private static final Pattern VIDEO_ID = Pattern.compile("^[A-Za-z0-9_-]{6,20}$");
 
     static String render(String user) {
         String content = """
@@ -48,12 +47,6 @@ final class HomePage {
       </div>
     </section>
 """;
-
-        if (VIDEO_ID.matcher(SiteConfig.YOUTUBE_ID).matches()) {
-            content += "<section class=\"wrap video\"><h2>Watch</h2><div class=\"frame\">"
-                    + "<iframe title=\"Course video\" allowfullscreen loading=\"lazy\" src=\"https://www.youtube-nocookie.com/embed/"
-                    + SiteConfig.YOUTUBE_ID + "\"></iframe></div></section>";
-        }
 
         content += "<section class=\"wrap banner\"><img src=\"/banner.png\" alt=\"A soft, warm photo of flowers as the background with a blurred rosary on the right.\" width=\"1100\" height=\"367\" loading=\"lazy\"></section>";
 
