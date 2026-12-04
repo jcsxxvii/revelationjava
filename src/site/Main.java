@@ -30,7 +30,8 @@ public class Main {
     private static final Map<String, String> ASSETS = Map.of(
             "/styles.css", "text/css",
             "/script.js", "text/javascript",
-            "/banner.png", "image/png");
+            "/banner.png", "image/png",
+            "/banner2.png", "image/png");
 
     // Only this site's own files, Google Fonts and the optional YouTube embed are allowed.
     private static final String CSP = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
