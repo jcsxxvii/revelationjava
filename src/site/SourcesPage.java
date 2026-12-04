@@ -22,8 +22,8 @@ final class SourcesPage {
       <section class="team">
         <h2>Project team</h2>
         <ul>
-          <li>Louisse Angela Into: [what this member worked on]</li>
-          <li>Santino Arron Sta Maria: [what this member worked on]</li>
+          <li>Louisse Angela Into: Created the design and coded the website. Added her reflection.</li>
+          <li>Santino Arron Sta Maria: Provided the needed information (verses, sources, etc.). Added his reflection.</li>
         </ul>
       </section>
 
