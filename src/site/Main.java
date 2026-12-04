@@ -28,8 +28,9 @@ public class Main {
     private static final RateLimiter POSTS = new RateLimiter(60, 60_000L);
 
     private static final Map<String, String> ASSETS = Map.of(
-            "/styles.css", "text/css",
-            "/script.js", "text/javascript");
+        "/styles.css", "text/css",
+        "/script.js", "text/javascript",
+        "/banner.png", "image/png");
 
     // Only this site's own files, Google Fonts and the optional YouTube embed are allowed.
     private static final String CSP = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "

@@ -49,11 +49,8 @@ final class HomePage {
     </section>
 """;
 
-        if (VIDEO_ID.matcher(SiteConfig.YOUTUBE_ID).matches()) {
-            content += "<section class=\"wrap video\"><h2>Watch</h2><div class=\"frame\">"
-                    + "<iframe title=\"Course video\" allowfullscreen loading=\"lazy\" src=\"https://www.youtube-nocookie.com/embed/"
-                    + SiteConfig.YOUTUBE_ID + "\"></iframe></div></section>";
-        }
+        content += "<section class=\"wrap banner\"><img src=\"/banner.png\" 
+        alt=\"Describe the image here\" width=\"1100\" height=\"367\" loading=\"lazy\"></section>";
 
         return Layout.page("Home", "/", content, user);
     }

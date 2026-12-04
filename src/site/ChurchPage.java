@@ -53,6 +53,13 @@ final class ChurchPage {
       <p class="next"><a href="/social">Next: Social Teaching</a></p>
     </div>
 """;
+
+        if (VIDEO_ID.matcher(SiteConfig.YOUTUBE_ID).matches()) {
+            content += "<section class=\"wrap video\"><h2>Watch</h2><div class=\"frame\">"
+                    + "<iframe title=\"Course video\" allowfullscreen loading=\"lazy\" src=\"https://youtu.be/YzDx5Yfui_M?si=aX31cPn8y-7kF4Im"
+                    + SiteConfig.YOUTUBE_ID + "\"></iframe></div></section>";
+        }
+
         return Layout.page("Church", "/church", content, user);
     }
 }
