@@ -9,7 +9,7 @@ final class ChurchPage {
         if (!VIDEO_ID.matches("^[A-Za-z0-9_-]{6,20}$")) {
             return "";
         }
-        return "<section class=\"video\"><h2>Watch</h2><div class=\"frame\">"
+        return "<section class=\"video\"><h2>God's Revelation in the Bible</h2><div class=\"frame\">"
                 + "<iframe title=\"Church video\" allowfullscreen loading=\"lazy\" src=\"https://www.youtube-nocookie.com/embed/"
                 + VIDEO_ID + "\"></iframe></div></section>";
     }
