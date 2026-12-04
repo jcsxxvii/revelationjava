@@ -7,13 +7,6 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.HashMap;
-import java.util.Map;
-
 // Site settings. Secrets are read from a .env file, or from environment variables on the host.
 // Environment variables win over the .env file. Never type a key into this file.
 public final class SiteConfig {
@@ -26,10 +19,10 @@ public final class SiteConfig {
     public static final String YOUTUBE_ID = setting("YOUTUBE_ID", "");
 
     // Mailgun. Put these in the .env file (see .env.example).
-    public static final String MAILGUN_API_KEY = setting("MAILGUN_API_KEY", "");
-    public static final String MAILGUN_DOMAIN = setting("MAILGUN_DOMAIN", "");
+    public static final String MAILGUN_API_KEY = cleanKey(setting("MAILGUN_API_KEY", ""));
+    public static final String MAILGUN_DOMAIN = cleanDomain(setting("MAILGUN_DOMAIN", ""));
     // Use "eu" if your Mailgun domain was created in the EU region.
-    public static final String MAILGUN_REGION = setting("MAILGUN_REGION", "us");
+    public static final String MAILGUN_REGION = setting("MAILGUN_REGION", "us").toLowerCase();
     public static final String MAIL_FROM = setting("MAIL_FROM", PROJECT_NAME + " <noreply@" + MAILGUN_DOMAIN + ">");
 
     // Public address of the site. Used in email links. Use https on the host.
@@ -89,6 +82,33 @@ public final class SiteConfig {
             }
         }
         return values;
+    }
+
+    // Removes quotes, spaces, and an accidental "api:" prefix that often sneak in when pasting a key.
+    private static String cleanKey(String key) {
+        String k = unquote(key.trim());
+        if (k.startsWith("api:")) {
+            k = k.substring(4);
+        }
+        return k.trim();
+    }
+
+    // Keeps only the bare domain, for example mg.example.com (no https://, no slashes).
+    private static String cleanDomain(String domain) {
+        String d = unquote(domain.trim()).replaceFirst("^https?://", "");
+        int slash = d.indexOf('/');
+        if (slash >= 0) {
+            d = d.substring(0, slash);
+        }
+        return d.trim();
+    }
+
+    private static String unquote(String v) {
+        while (v.length() >= 2 && (v.startsWith("\"") && v.endsWith("\"")
+                || v.startsWith("'") && v.endsWith("'"))) {
+            v = v.substring(1, v.length() - 1).trim();
+        }
+        return v;
     }
 
     private static String stripSlash(String url) {
