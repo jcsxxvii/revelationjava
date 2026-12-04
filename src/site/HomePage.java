@@ -49,8 +49,7 @@ final class HomePage {
     </section>
 """;
 
-        content += "<section class=\"wrap banner\"><img src=\"/banner.png\" 
-        alt=\"Describe the image here\" width=\"1100\" height=\"367\" loading=\"lazy\"></section>";
+                content += "<section class=\"wrap banner\"><img src=\"/banner.png\" alt=\"Describe the image here\" width=\"1100\" height=\"367\" loading=\"lazy\"></section>";
 
         return Layout.page("Home", "/", content, user);
     }
