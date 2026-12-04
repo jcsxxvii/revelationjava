@@ -55,7 +55,7 @@ final class HomePage {
                     + SiteConfig.YOUTUBE_ID + "\"></iframe></div></section>";
         }
 
-        content += "<section class=\"wrap banner\"><img src=\"/banner.png\" alt=\"Describe the banner image here\" width=\"1100\" height=\"367\" loading=\"lazy\"></section>";
+        content += "<section class=\"wrap banner\"><img src=\"/banner.png\" alt=\"A soft, warm photo of flowers as the background with a blurred rosary on the right.\" width=\"1100\" height=\"367\" loading=\"lazy\"></section>";
 
         return Layout.page("Home", "/", content, user);
     }
