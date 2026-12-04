@@ -3,7 +3,7 @@ package site;
 // Church teaching page.
 final class ChurchPage {
     // YouTube video ID (the part after "v=" in the link). Leave empty to hide the video.
-    private static final String VIDEO_ID = "";
+    private static final String VIDEO_ID = "YzDx5Yfui_M";
 
     private static String video() {
         if (!VIDEO_ID.matches("^[A-Za-z0-9_-]{6,20}$")) {
