@@ -22,20 +22,21 @@ confirmation links are printed in the terminal instead of emailed.
 
 ## Mailgun setup
 1. Create a Mailgun account and add your sending domain.
-2. Add the DNS records Mailgun shows you (SPF, DKIM and the tracking record) at your domain host, then wait until Mailgun marks the domain as verified. This improves deliverability.
-3. Copy your private API key from Mailgun, under API keys.
-4. To test locally, put the key in SiteConfig.java where it says PASTE_YOUR_MAILGUN_API_KEY_HERE. On the host, set environment variables instead:
+2. Add the DNS records Mailgun shows you (SPF, DKIM and the tracking record) at your domain host, then wait until Mailgun marks the domain as verified.
+3. Copy your API key (or a sending key) from Mailgun when it is created. It is shown only once.
+4. Copy `.env.example` to a new file named `.env` in the project folder and fill it in:
 
-| Variable | Value |
-| --- | --- |
-| MAILGUN_API_KEY | your private API key |
-| MAILGUN_DOMAIN | your verified domain, for example mg.yourdomain.com |
-| MAILGUN_REGION | eu, only if your domain is in the EU region |
-| MAIL_FROM | optional, for example God's Revelation <noreply@mg.yourdomain.com> |
-| SITE_URL | the public address, for example https://your-site.onrender.com |
+        MAILGUN_API_KEY=your key
+        MAILGUN_DOMAIN=your domain
+        SITE_URL=http://localhost:8080
 
-A Mailgun sandbox domain only sends to addresses you list as authorized recipients.
-Never upload a real key to GitHub.
+5. Start the site. The terminal says "Mailgun is configured."
+
+The `.env` file is ignored by git, so it is never uploaded. A Mailgun sandbox
+domain only sends to addresses listed as authorized recipients.
+
+On Render, add the same names and values under Environment, or upload `.env`
+as a Secret File. Set SITE_URL to your Render address.
 
 ## How it works
 - Sign in: enter an email, receive a six digit code, enter it. Codes expire after 10 minutes, work once and allow 5 guesses. A new code can be requested once a minute, up to 5 an hour per address.

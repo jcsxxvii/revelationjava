@@ -1,21 +1,26 @@
 package site;
 
-// Site settings. Every value can also be set as an environment variable on the host.
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
+
+// Site settings. Secrets are read from a .env file, or from environment variables on the host.
+// Environment variables win over the .env file. Never type a key into this file.
 public final class SiteConfig {
+    // Values from the .env file. This must stay above the settings below.
+    private static final Map<String, String> FILE = readEnvFile();
+
     public static final String PROJECT_NAME = "God's Revelation";
 
     // YouTube video ID (the part after "v=" in the link). Leave empty to hide the video.
-    public static final String YOUTUBE_ID = "";
+    public static final String YOUTUBE_ID = setting("YOUTUBE_ID", "");
 
-    // ------------------------------------------------------------------
-    // MAILGUN: PUT YOUR API KEY AND DOMAIN HERE
-    // On the host, set these as environment variables instead of typing
-    // them in this file, so the key never goes into GitHub.
-    // While the key is still the placeholder, no email is sent and the
-    // code is printed in the server console so you can test locally.
-    // ------------------------------------------------------------------
-    public static final String MAILGUN_API_KEY = setting("MAILGUN_API_KEY", "PASTE_YOUR_MAILGUN_API_KEY_HERE");
-    public static final String MAILGUN_DOMAIN = setting("MAILGUN_DOMAIN", "PASTE_YOUR_MAILGUN_DOMAIN_HERE");
+    // Mailgun. Put these in the .env file (see .env.example).
+    public static final String MAILGUN_API_KEY = setting("MAILGUN_API_KEY", "");
+    public static final String MAILGUN_DOMAIN = setting("MAILGUN_DOMAIN", "");
     // Use "eu" if your Mailgun domain was created in the EU region.
     public static final String MAILGUN_REGION = setting("MAILGUN_REGION", "us");
     public static final String MAIL_FROM = setting("MAIL_FROM", PROJECT_NAME + " <noreply@" + MAILGUN_DOMAIN + ">");
@@ -33,6 +38,7 @@ public final class SiteConfig {
 
     private SiteConfig() {}
 
+    // True when both Mailgun values are filled in.
     public static boolean mailReady() {
         return usable(MAILGUN_API_KEY) && usable(MAILGUN_DOMAIN);
     }
@@ -43,7 +49,39 @@ public final class SiteConfig {
 
     private static String setting(String name, String fallback) {
         String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            value = FILE.get(name);
+        }
         return value == null || value.isBlank() ? fallback : value.trim();
+    }
+
+    // Reads lines like NAME=value. Lines starting with # are ignored.
+    // Looks for .env in the project folder, then in Render's secret files folder.
+    private static Map<String, String> readEnvFile() {
+        Map<String, String> values = new HashMap<>();
+        for (Path file : new Path[] { Path.of(".env"), Path.of("/etc/secrets/.env") }) {
+            if (!Files.isRegularFile(file)) {
+                continue;
+            }
+            try {
+                for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+                    String text = line.trim();
+                    int eq = text.indexOf('=');
+                    if (text.isEmpty() || text.startsWith("#") || eq < 1) {
+                        continue;
+                    }
+                    String value = text.substring(eq + 1).trim();
+                    if (value.length() >= 2 && (value.startsWith("\"") && value.endsWith("\"")
+                            || value.startsWith("'") && value.endsWith("'"))) {
+                        value = value.substring(1, value.length() - 1);
+                    }
+                    values.putIfAbsent(text.substring(0, eq).trim(), value);
+                }
+            } catch (IOException e) {
+                System.err.println("Could not read " + file + ": " + e.getMessage());
+            }
+        }
+        return values;
     }
 
     private static String stripSlash(String url) {
