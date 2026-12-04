@@ -27,8 +27,15 @@ final class ReflectPage {
       %s
       <section class="personal">
         <h2>Our reflections on faith and Church involvement</h2>
-        <p>[Write your personal reflection here: what God&rsquo;s revelation means to you.]</p>
-        <p>[Describe how you take part, or hope to take part, in the life of the Church and your community.]</p>
+        <p>As Benildeans, We believe in living my faith in addition to 
+        participating in Church activities and prayer. 
+        We can show my faith by being more patient and understanding of others, 
+        accepting of differences and generous to those in need.</p>
+        <p>Through our participation in the Church we can be 
+        reminded of our responsibility to other members of the community 
+        to show them love and support. Our hope is that by incorporating 
+        these ideas into our everyday life, we can inspire others to do 
+        the same and bring about a more positive environment for everyone.</p>
       </section>
       <p class="next"><a href="/quiz">Next: Take the quiz</a></p>
     </div>

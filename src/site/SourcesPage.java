@@ -22,16 +22,17 @@ final class SourcesPage {
       <section class="team">
         <h2>Project team</h2>
         <ul>
-          <li>[Member name]: [what this member worked on]</li>
-          <li>[Member name]: [what this member worked on]</li>
+          <li>Louisse Angela Into: [what this member worked on]</li>
+          <li>Santino Arron Sta Maria: [what this member worked on]</li>
         </ul>
       </section>
 
       <section class="ethics">
-        <h2>Ethical use of tools</h2>
-        <p>AI tools, including Claude (Anthropic), were used to help draft the design, wording, and code of this site.</p>
+        <h2>Ethical use of AI tools</h2>
+        <p>AI tools, including Claude (Anthropic) and Cursor (also known as Grok Build), were used to assist with drafting the design and code of this site.</p>
         <p>Prompts used:</p>
-        <ol><li>[Paste prompt here]</li></ol>
+        <ol><li>"Please generate a mockup of a website using the color palette of white, gold, brown, and a hint of green."</li></ol>
+        <ol><li>"How do I change the fonts for all of the pages?"</li></ol>
       </section>
 
       <section class="ethics">
