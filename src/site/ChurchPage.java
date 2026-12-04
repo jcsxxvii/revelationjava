@@ -2,6 +2,18 @@ package site;
 
 // Church teaching page.
 final class ChurchPage {
+    // YouTube video ID (the part after "v=" in the link). Leave empty to hide the video.
+    private static final String VIDEO_ID = "";
+
+    private static String video() {
+        if (!VIDEO_ID.matches("^[A-Za-z0-9_-]{6,20}$")) {
+            return "";
+        }
+        return "<section class=\"video\"><h2>Watch</h2><div class=\"frame\">"
+                + "<iframe title=\"Church video\" allowfullscreen loading=\"lazy\" src=\"https://www.youtube-nocookie.com/embed/"
+                + VIDEO_ID + "\"></iframe></div></section>";
+    }
+
     static String render(String user) {
         String content = """
     <div class="wrap">
@@ -50,16 +62,10 @@ final class ChurchPage {
         </ul>
       </section>
 
+      %s
       <p class="next"><a href="/social">Next: Social Teaching</a></p>
     </div>
-""";
-
-        if (VIDEO_ID.matcher(SiteConfig.YOUTUBE_ID).matches()) {
-            content += "<section class=\"wrap video\"><h2>Watch</h2><div class=\"frame\">"
-                    + "<iframe title=\"Course video\" allowfullscreen loading=\"lazy\" src=\"https://youtu.be/YzDx5Yfui_M?si=aX31cPn8y-7kF4Im"
-                    + SiteConfig.YOUTUBE_ID + "\"></iframe></div></section>";
-        }
-
+""".formatted(video());
         return Layout.page("Church", "/church", content, user);
     }
 }
