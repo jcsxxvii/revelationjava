@@ -31,8 +31,8 @@ final class SourcesPage {
         <h2>Ethical use of AI tools</h2>
         <p>AI tools, including Claude (Anthropic) and Cursor (also known as Grok Build), were used to assist with drafting the design and code of this site.</p>
         <p>Prompts used:</p>
-        <ol><li>"Please generate a mockup of a website using the color palette of white, gold, brown, and a hint of green."</li></ol>
-        <ol><li>"How do I change the fonts for all of the pages?"</li></ol>
+        <ol><li>"Please generate a mockup of a website using the color palette of white, gold, brown, and a hint of green."</li>
+        <li>"How do I change the fonts for all of the pages?"</li></ol>
       </section>
 
       <section class="ethics">
